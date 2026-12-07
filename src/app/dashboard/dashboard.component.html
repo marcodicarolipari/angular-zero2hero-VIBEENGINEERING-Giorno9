@@ -1,0 +1,98 @@
+<main class="dashboard">
+  @if (dashboard$ | async; as dashboard) {
+    <section class="above-fold">
+      <header class="dashboard-header">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">L</span> LipariBank</div>
+        <span class="demo-label">Ambiente dimostrativo</span>
+      </header>
+      <div class="intro">
+        <p class="eyebrow">Il tuo spazio</p>
+        <h1>La tua dashboard</h1>
+        <p>Una panoramica semplice del tuo conto.</p>
+      </div>
+      <div class="overview-grid">
+        <app-balance-widget class="card balance-card" [account]="dashboard.account" />
+        <app-quick-actions-widget class="card" />
+      </div>
+      <p class="scroll-hint">Scorri per scoprire gli altri widget <span aria-hidden="true">↓</span></p>
+    </section>
+
+    <div class="section-heading">
+      <p class="eyebrow">La tua panoramica</p>
+      <h2>Esplora la dashboard</h2>
+    </div>
+
+    <section class="widget-slot chart-slot" #chartAnchor aria-label="Investimenti">
+      @defer (on viewport(chartAnchor)) {
+        <app-investment-chart-widget />
+      } @placeholder {
+        <p>Il grafico verrà caricato quando sarà visibile.</p>
+      } @loading (minimum 200ms) {
+        <p role="status">Caricamento del grafico...</p>
+      } @error {
+        <p role="alert">Impossibile caricare il grafico.</p>
+      }
+    </section>
+
+    <section class="widget-slot transactions-slot" aria-label="Transazioni recenti">
+      @defer (on idle) {
+        <app-transaction-list [transactions]="dashboard.transactions" />
+      } @placeholder {
+        <p>Le transazioni verranno caricate a breve.</p>
+      } @loading (minimum 200ms) {
+        <p role="status">Caricamento delle transazioni...</p>
+      } @error {
+        <p role="alert">Impossibile caricare le transazioni.</p>
+      }
+    </section>
+  } @else {
+    <section class="above-fold">
+      <header class="dashboard-header">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">L</span> LipariBank</div>
+        <span class="demo-label">Ambiente dimostrativo</span>
+      </header>
+      <div class="intro">
+        <h1>La tua dashboard</h1>
+        <p role="status">Caricamento della dashboard...</p>
+      </div>
+    </section>
+  }
+
+  <section class="widget-slot news-slot" aria-label="News">
+    <h2>News</h2>
+    <button #newsTrigger type="button" [attr.aria-disabled]="newsRequested()"
+      (click)="newsRequested.set(true)">
+      {{ newsRequested() ? 'News richieste' : 'Apri le news' }}
+    </button>
+    <div aria-live="polite">
+      @defer (on interaction(newsTrigger)) {
+        <app-news-widget />
+      } @placeholder {
+        <p>Le ultime notizie, quando vuoi tu.</p>
+      } @loading (minimum 200ms) {
+        <p>Caricamento delle news...</p>
+      } @error {
+        <p role="alert">Impossibile caricare le news.</p>
+      }
+    </div>
+  </section>
+
+  @if (user().tier === 'gold') {
+    <section class="widget-slot premium-slot" aria-label="Analisi premium">
+      @defer (when user().tier === 'gold') {
+        <app-premium-analytics-widget />
+      } @placeholder {
+        <p>Le analisi premium verranno caricate a breve.</p>
+      } @loading (minimum 200ms) {
+        <p role="status">Caricamento delle analisi premium...</p>
+      } @error {
+        <p role="alert">Impossibile caricare le analisi premium.</p>
+      }
+    </section>
+  }
+
+  <div class="details-grid">
+    <app-ticker class="card" />
+    <app-notification-badge class="card" />
+  </div>
+</main>

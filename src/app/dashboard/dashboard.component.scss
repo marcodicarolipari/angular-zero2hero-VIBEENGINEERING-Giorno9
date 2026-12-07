@@ -1,0 +1,167 @@
+:host {
+  display: block;
+}
+
+.dashboard {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding-bottom: 4rem;
+}
+
+.above-fold {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh + 1px);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #d5e0dc;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #173c32;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.7rem;
+  background: #165440;
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.demo-label {
+  color: #36574d;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.intro {
+  padding: clamp(2.5rem, 6vw, 5rem) 0 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: #386e5b;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #132f27;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.intro > p:last-child {
+  margin: 0.85rem 0 0;
+  color: #476058;
+}
+
+.overview-grid,
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card,
+.widget-slot {
+  box-sizing: border-box;
+  display: block;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #dce6e1;
+  border-radius: 1.2rem;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(22 58 45 / 5%);
+}
+
+.overview-grid .card {
+  min-height: 200px;
+}
+
+.balance-card {
+  border-color: #165440;
+  background: #165440;
+  color: #fff;
+}
+
+.scroll-hint {
+  margin: auto 0 0;
+  padding: 2.5rem 0;
+  color: #36574d;
+  font-size: 0.9rem;
+}
+
+.scroll-hint span {
+  margin-left: 0.35rem;
+}
+
+.section-heading {
+  padding: 3.5rem 0 1.5rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.widget-slot {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.chart-slot {
+  min-height: 320px;
+}
+
+.transactions-slot,
+.news-slot {
+  min-height: 200px;
+}
+
+.premium-slot {
+  min-height: 240px;
+}
+
+.news-slot h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.news-slot > div {
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .overview-grid,
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-grid .card {
+    min-height: 150px;
+  }
+}

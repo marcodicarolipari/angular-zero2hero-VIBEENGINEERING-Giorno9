@@ -2,6 +2,17 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
 
+## Dashboard dimostrativa
+
+La pagina `/dashboard` usa dati e widget simulati: il polling del saldo e
+delle transazioni avviene ogni 30 secondi, il ticker ogni secondo. Il padre
+crea nuovi riferimenti per gli input; `async` e un signal aggiornano le viste
+OnPush. Grafico, transazioni, news e analisi premium vengono caricati con
+`@defer`; gli spazi riservati (320, 200, 200 e 240 px) sono dimensioni della
+demo, non misure dei widget reali. Il grafico non include Chart.js e il profilo
+simulato è standard. Un controllo del tier nel client non sostituisce
+l'autorizzazione del backend.
+
 ## Development server
 
 To start a local development server, run:

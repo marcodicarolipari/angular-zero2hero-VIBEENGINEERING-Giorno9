@@ -1,1 +1,69 @@
-/* You can add global styles to this file, and also import other style files */
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #f3f7f5;
+  color: #18382e;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.dashboard button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid #165440;
+  border-radius: 0.65rem;
+  background: #165440;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.dashboard button:hover:not([aria-disabled="true"]) {
+  background: #0e3c2d;
+}
+
+.dashboard button[aria-disabled="true"] {
+  background: #edf3f0;
+  color: #36574d;
+  border-color: #b7c9c0;
+  cursor: default;
+}
+
+.dashboard button:focus-visible {
+  outline: 3px solid #075c42;
+  outline-offset: 3px;
+}
+
+.dashboard :is(app-balance-widget, app-quick-actions-widget, app-ticker, app-notification-badge) h2,
+.dashboard :is(app-investment-chart-widget, app-transaction-list, app-premium-analytics-widget) h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.dashboard :is(app-balance-widget, app-quick-actions-widget, app-ticker, app-notification-badge) p,
+.dashboard :is(app-investment-chart-widget, app-transaction-list, app-news-widget, app-premium-analytics-widget) p {
+  margin: 0;
+}
+
+.dashboard app-balance-widget p {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.dashboard app-ticker p {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.dashboard app-transaction-list ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
